@@ -1,6 +1,6 @@
 {
  "open": null,
- "last_eval_t": 1796209199999,
+ "last_eval_t": 1796212799999,
  "watch_sent": [
   "long:1795608000000:1795766400000"
  ],
@@ -9,5 +9,79 @@
  "last_closed": {},
  "events_sent": [],
  "welcomed": true,
- "heartbeat": 1796212392124
+ "heartbeat": 1796214110458,
+ "dash": {
+  "eval_t": 1796212799999,
+  "close": 60026.04,
+  "sides": {
+   "long": {
+    "kind": null,
+    "score": null,
+    "rr": null,
+    "stop": null,
+    "tps": null,
+    "alert": null,
+    "leg": {
+     "L": 57300.38,
+     "H": 62248.91,
+     "tL": 1795608000000,
+     "tH": 1795766400000
+    },
+    "why": []
+   },
+   "short": {
+    "kind": null,
+    "score": null,
+    "rr": null,
+    "stop": null,
+    "tps": null,
+    "alert": null,
+    "leg": {
+     "L": 57300.38,
+     "H": 64603.12,
+     "tL": 1795435200000,
+     "tH": 1795615200000
+    },
+    "why": []
+   }
+  },
+  "levels": {
+   "weekly open": 60013.02,
+   "monthly open": 59612.77,
+   "prev week low": 57300.38,
+   "prev week high": 64603.12,
+   "prev day low": 59266.66,
+   "prev day high": 61500.0,
+   "weekend low": 58237.0,
+   "weekend high": 61000.0
+  },
+  "flow": {
+   "premium": -0.10879282936816315,
+   "funding": 0.01,
+   "fng": 12
+  },
+  "events": [
+   {
+    "t": 1796842800000,
+    "name": "fomc"
+   },
+   {
+    "t": 1796909400000,
+    "name": "cpi"
+   }
+  ],
+  "min_score": 6,
+  "min_rr": 2.0,
+  "risk_pct": 1.0,
+  "block": {
+   "cpi": [
+    2,
+    1
+   ],
+   "fomc": [
+    6,
+    1
+   ]
+  }
+ }
 }
