@@ -8,5 +8,6 @@
  "fails": 0,
  "last_closed": {},
  "events_sent": [],
- "welcomed": true
+ "welcomed": true,
+ "heartbeat": 1796212392124
 }
