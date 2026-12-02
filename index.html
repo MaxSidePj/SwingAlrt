@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BTC Astro">
+<meta name="theme-color" content="#0b0f17">
+<title>BTC Astro</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">✦</span> BTC Astro</div>
+  <div id="bot" class="muted">loading…</div>
+</header>
+<div id="ticker">
+  <div><span id="px">–</span> <span id="chg" class="muted"></span></div>
+  <a id="chart" href="https://www.tradingview.com/chart/?symbol=BINANCE:BTCUSDT" target="_blank" rel="noopener">📈 Chart</a>
+</div>
+<nav id="tabs">
+  <button data-tab="now" class="on">Now</button>
+  <button data-tab="alerts">Alerts</button>
+  <button data-tab="trades">Trades</button>
+  <button data-tab="size">Size</button>
+  <button data-tab="how">How</button>
+</nav>
+<main>
+  <section id="now"></section>
+  <section id="alerts" hidden></section>
+  <section id="trades" hidden></section>
+  <section id="size" hidden>
+    <div class="card static">
+      <h3>Position size</h3>
+      <p class="muted">How big to go so a stop-out costs exactly your chosen risk. Filled in from the open trade when there is one.</p>
+      <div class="form">
+        <label>Balance (€)<input id="bal" type="number" inputmode="decimal" value="100"></label>
+        <label>Risk per trade (%)<input id="risk" type="number" inputmode="decimal" step="0.5" value="1"></label>
+        <label>Entry<input id="entry" type="number" inputmode="decimal"></label>
+        <label>Stop<input id="stop" type="number" inputmode="decimal"></label>
+      </div>
+      <div id="sizeOut"></div>
+    </div>
+  </section>
+  <section id="how" hidden>
+    <div class="card static">
+      <h3>What gets an alert</h3>
+      <p>The bot checks BTC every ~90 seconds, day and night, and judges each closed 1-hour candle. It looks for the setups Astronomer trades:</p>
+      <ol>
+        <li><b>Range deviation</b>: BTC is in a range (1h or 4h), wicks through one edge and closes back inside. Target: the middle, then the other edge.</li>
+        <li><b>Liquidity sweep</b>: BTC takes out the previous day/week low (or high) or a 4h swing and reclaims it.</li>
+        <li><b>Fib retrace</b>: after a 7.12%+ move, a pullback into the 0.618–0.886 zone with a 1h rejection candle.</li>
+      </ol>
+      <p>Extra points for confluence: magnets (weekly/monthly open, previous day/week levels, equal lows, round numbers), the daily trend, price on the right side of the weekly open, and the FOMC reversal. An alert needs score <b id="minScore">6</b>+ and reward:risk <b id="minRR">2</b>+. No new entries just before CPI/FOMC.</p>
+      <p>One trade at a time. The bot follows it: TP1 takes 30% and moves the stop to break-even, TP2 takes 40% and moves the stop to TP1, the last 30% runs to TP3. You get a push for each step.</p>
+      <h3>Pushes you get</h3>
+      <p>📈📉 <b>Entry</b> (long/short with entry, stop, TPs, size) · ✅ <b>TP hit</b> · ❌ <b>stopped</b> · 👀 <b>zone in play</b> (fib zone reached, no entry yet) · 📅 <b>CPI/FOMC tomorrow</b>.</p>
+      <h3>Backtest (2 years, before fees)</h3>
+      <p>176 trades (about 7 a month), 34% win rate, +0.21R per trade. Most trades are small losses; a few runners make the profit. Trade at 1% risk, not more.</p>
+      <h3>Add to home screen</h3>
+      <p>iPhone: open this page in Safari → Share → <b>Add to Home Screen</b>. It opens full screen like an app. Tapping a push opens it too.</p>
+      <p class="muted">Not financial advice. Backtests are not the future.</p>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

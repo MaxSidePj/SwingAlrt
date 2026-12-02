@@ -2,6 +2,17 @@
 
 Our own BTC long/short phone alerts (ntfy), built on the concepts [Astronomer](https://x.com/astronomer_zero) teaches in public. The goal is to catch the setup as it forms, not to copy his calls. It runs free on GitHub Actions, the same way CrptRadar does.
 
+## App
+
+`https://maxsidepj.github.io/BtcAstro/`: add it to your iPhone home screen (Safari → Share → Add to Home Screen). Tapping a push opens it.
+
+- **Now**: live price, bot status, the open trade (live R, stop, TPs hit, progress bar), what the long and short setups look like right now (score, fib zone, reasons), key levels, flow (funding, Coinbase premium, Fear & Greed), the next CPI/FOMC.
+- **Alerts**: every push the bot sent.
+- **Trades**: closed trades, win rate, total R and % at your risk.
+- **Size**: position size and leverage for a chosen risk %, filled in from the open trade.
+
+It reads `state/btc_state.json` from this repo, which the bot updates every scan.
+
 ## What's in it
 
 **Entry triggers** (`kinds`). Each one needs a confirmation candle: "no blind shorts".
@@ -63,6 +74,7 @@ The money comes from the 30/40/30 plan: TP1 makes the rest of the trade risk-fre
    - Name `NTFY_TOPIC`, value: your ntfy topic.
 3. **Actions** tab → enable workflows → **BTC Astro alerts** → **Run workflow**.
 4. You should get "BTC Astro alerts connected". It keeps running on its own after that.
+5. App: **Settings → Pages → Build and deployment → Source: Deploy from a branch → `main` / `(root)` → Save**. After a minute it's live at `https://maxsidepj.github.io/BtcAstro/` (use your repo name if different). Open it in Safari → Share → **Add to Home Screen**.
 
 To stop it, set the repo variable `CONTINUOUS_SCAN=false` or disable the workflow.
 

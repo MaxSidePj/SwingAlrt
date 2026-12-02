@@ -673,13 +673,19 @@ def flow_lines(side, f):
     return out
 
 
-def push(title, body, tags=None, priority=4, click=CHART_URL):
+ALERT_LOG = []  # pushes made during this run; save_state() moves them into the state file for the app
+DASHBOARD_URL = os.environ.get("DASHBOARD_URL", "").strip()
+
+
+def push(title, body, tags=None, priority=4, click=None):
     topic = os.environ.get("NTFY_TOPIC", "").strip()
     print(f"\n>>> {title}\n{body}\n")
+    ALERT_LOG.append({"t": int(time.time() * 1000), "title": title, "body": body, "tags": tags or [], "prio": priority})
     if not topic or os.environ.get("DRY_RUN") == "1":
         return False
-    payload = {"topic": topic, "title": title, "message": body, "priority": priority,
-               "tags": tags or [], "click": click}
+    payload = {"topic": topic, "title": title, "message": body, "priority": priority, "tags": tags or [],
+               "click": click or DASHBOARD_URL or CHART_URL,
+               "actions": [{"action": "view", "label": "Chart", "url": CHART_URL}]}
     req = urllib.request.Request("https://ntfy.sh/", data=json.dumps(payload).encode(),
                                  headers={"Content-Type": "application/json"})
     urllib.request.urlopen(req, timeout=15).read()
@@ -697,8 +703,31 @@ def load_state():
 
 def save_state(st):
     os.makedirs(os.path.dirname(STATE_PATH), exist_ok=True)
+    if ALERT_LOG:
+        st["alerts"] = (st.get("alerts", []) + ALERT_LOG)[-80:]
+        ALERT_LOG.clear()
     with open(STATE_PATH, "w", encoding="utf-8") as f:
         json.dump(st, f, indent=1)
+
+
+def dashboard(mk, data, T, sigs, flow, cfg):
+    """What the bot sees at this candle close, for the web app."""
+    lv, _, _ = key_levels(mk["long"], mk["long"].n("1h", T))
+    sides = {}
+    for side, sg in sigs.items():
+        d = {k: sg.get(k) for k in ("kind", "score", "rr", "stop", "tps", "alert", "leg")}
+        d["why"] = sg.get("why", [])
+        if sg.get("watch"):
+            d["watch"] = [min(sg["watch"][:2]), max(sg["watch"][:2])]
+        if side not in cfg.get("sides", ["long", "short"]) or (sg.get("kind") and sg["kind"] not in cfg.get("kinds", [])):
+            d["off"] = True
+        sides[side] = d
+    now = time.time() * 1000
+    events = sorted((E, name) for name, ts in EVENTS.items() for E in ts if E > now - 6 * 3_600_000)[:4]
+    return {"eval_t": T, "close": data["1h"][-1]["c"], "sides": sides, "levels": lv, "flow": flow,
+            "events": [{"t": E, "name": name} for E, name in events],
+            "min_score": cfg["min_score"], "min_rr": cfg["min_rr"], "risk_pct": cfg.get("account_risk_pct", 1.0),
+            "block": cfg.get("event_block", {})}
 
 
 def cycle(st, cfg):
@@ -723,7 +752,8 @@ def cycle(st, cfg):
         return
     st["last_eval_t"] = T
     sigs = evaluate(mk, T, cfg)
-    flow = None
+    flow = flow_context()
+    st["dash"] = dashboard(mk, data, T, sigs, flow, cfg)
     for side, sig in sigs.items():
         cur = st.get("open")
         if sig.get("alert") and side in cfg.get("sides", ["long", "short"]) and sig["kind"] in cfg.get("kinds", ["fib", "sweep"]):
@@ -731,7 +761,6 @@ def cycle(st, cfg):
                 continue  # one trade at a time, no flipping (flipping lost money in the backtest)
             if T - st["last_closed"].get(side, 0) < cfg["cooldown_hours"] * 3_600_000:
                 continue
-            flow = flow or flow_context()
             title, body = entry_message(side, sig, flow)
             push(title, body, ["chart_with_upwards_trend" if side == "long" else "chart_with_downwards_trend"], 5)
             st["open"] = open_trade(side, sig, data["1h"][-1]["t"])
@@ -783,6 +812,7 @@ def run_live(cfg):
             event_headsup(st)
             cycle(st, cfg)
             st["fails"] = 0
+            st["heartbeat"] = int(time.time() * 1000)
         except Exception as e:
             st["fails"] = st.get("fails", 0) + 1
             print(f"cycle failed: {e!r}")
