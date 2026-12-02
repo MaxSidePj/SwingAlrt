@@ -1,0 +1,64 @@
+name: BTC Astro alerts
+
+on:
+  schedule:
+    # Fallback only: GitHub throttles this. The "next" job below keeps the scanner running back-to-back.
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - config.json
+      - "*.py"
+      - ".github/workflows/btc.yml"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: btc-astro
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Watch Astronomer + scan BTC
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          RUN_SECONDS: "1740"
+          CYCLE_SECONDS: "90"
+        run: python btc_astro.py
+
+      - name: Save state
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "btc-astro-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state/btc_state.json
+          git diff --cached --quiet || git commit -q -m "BTC Astro state"
+          git pull --rebase --autostash -q || true
+          git push -q || echo "state push skipped"
+
+  # Queue the next run right away instead of waiting for the throttled cron.
+  # Stop it: set repo variable CONTINUOUS_SCAN=false.
+  next:
+    needs: scan
+    if: ${{ !cancelled() && vars.CONTINUOUS_SCAN != 'false' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Queue the next scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run btc.yml --repo "${{ github.repository }}" --ref main
