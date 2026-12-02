@@ -1,6 +1,30 @@
 {
- "open": null,
- "last_eval_t": 1796223599999,
+ "open": {
+  "side": "long",
+  "entry": 59707.26,
+  "stop": 59133.163488027676,
+  "orig_stop": 59133.163488027676,
+  "tps": [
+   60751.05,
+   61429.54953591698,
+   62577.74255986163
+  ],
+  "risk": 574.096511972326,
+  "opened_t": 1796223600000,
+  "last_t": 1796223600000,
+  "hit": [],
+  "remaining": 1.0,
+  "realized": 0.0,
+  "status": "open",
+  "kind": "sweep",
+  "score": 6,
+  "why": [
+   "swept prev day low 59,267 and reclaimed it",
+   "OHLC: below the weekly open 60,013",
+   "2 magnets: monthly open, prev day low"
+  ]
+ },
+ "last_eval_t": 1796227199999,
  "watch_sent": [
   "long:1795608000000:1795766400000"
  ],
@@ -9,25 +33,33 @@
  "last_closed": {},
  "events_sent": [],
  "welcomed": true,
- "heartbeat": 1796226259945,
+ "heartbeat": 1796227976816,
  "dash": {
-  "eval_t": 1796223599999,
-  "close": 59607.53,
+  "eval_t": 1796227199999,
+  "close": 59707.26,
   "sides": {
    "long": {
-    "kind": null,
-    "score": null,
-    "rr": null,
-    "stop": null,
-    "tps": null,
-    "alert": null,
+    "kind": "sweep",
+    "score": 6,
+    "rr": 3.0,
+    "stop": 59133.163488027676,
+    "tps": [
+     60751.05,
+     61429.54953591698,
+     62577.74255986163
+    ],
+    "alert": true,
     "leg": {
      "L": 57300.38,
      "H": 62248.91,
      "tL": 1795608000000,
      "tH": 1795766400000
     },
-    "why": [],
+    "why": [
+     "swept prev day low 59,267 and reclaimed it",
+     "OHLC: below the weekly open 60,013",
+     "2 magnets: monthly open, prev day low"
+    ],
     "watch": [
      58359.36542,
      59190.71846
@@ -60,7 +92,7 @@
    "weekend high": 61000.0
   },
   "flow": {
-   "premium": -0.1330893976420904,
+   "premium": -0.10526042447610907,
    "funding": 0.01,
    "fng": 12
   },
@@ -87,5 +119,16 @@
     1
    ]
   }
- }
+ },
+ "alerts": [
+  {
+   "t": 1796227224369,
+   "title": "BTC LONG @ 59,707 (score 6, R:R 3.0)",
+   "body": "Entry: 59,707\nStop: 59,133 (-1.0%)\nSize: 1.0x leverage on your full balance = 1% loss if stopped (keep liquidation beyond the stop)\nTP1: 60,751 (+1.7%) take 30%, stop to BE\nTP2: 61,430 (+2.9%) take 40%\nTP3: 62,578 (+4.8%) runner\n\nWhy:\n- swept prev day low 59,267 and reclaimed it\n- OHLC: below the weekly open 60,013\n- 2 magnets: monthly open, prev day low\n\nFlow:\n- Coinbase premium -0.105% (against)\n- Funding +0.0100%/8h (neutral)\n- Fear & Greed 12 (supports)",
+   "tags": [
+    "chart_with_upwards_trend"
+   ],
+   "prio": 5
+  }
+ ]
 }
