@@ -33,9 +33,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Watch Astronomer + scan BTC
+      - name: Scan BTC
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          DASHBOARD_URL: ${{ format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
           RUN_SECONDS: "1740"
           CYCLE_SECONDS: "90"
         run: python btc_astro.py
