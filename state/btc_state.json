@@ -11,7 +11,7 @@
   ],
   "risk": 574.096511972326,
   "opened_t": 1796223600000,
-  "last_t": 1796230800000,
+  "last_t": 1796234400000,
   "hit": [],
   "remaining": 1.0,
   "realized": 0.0,
@@ -24,7 +24,7 @@
    "2 magnets: monthly open, prev day low"
   ]
  },
- "last_eval_t": 1796234399999,
+ "last_eval_t": 1796237999999,
  "watch_sent": [
   "long:1795608000000:1795766400000"
  ],
@@ -33,10 +33,10 @@
  "last_closed": {},
  "events_sent": [],
  "welcomed": true,
- "heartbeat": 1796236639946,
+ "heartbeat": 1796238388794,
  "dash": {
-  "eval_t": 1796234399999,
-  "close": 59565.89,
+  "eval_t": 1796237999999,
+  "close": 59406.87,
   "sides": {
    "long": {
     "kind": null,
@@ -84,7 +84,7 @@
    "weekend high": 61000.0
   },
   "flow": {
-   "premium": -0.11568001644509898,
+   "premium": -0.11868977250567528,
    "funding": 0.01,
    "fng": 12
   },
