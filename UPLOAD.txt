@@ -1,0 +1,43 @@
+BTC ASTRO UPDATE
+
+Upload these FIVE files to the ROOT of your existing BtcAstro repository:
+
+  btc_astro.py        Replace existing file
+  position_alerts.py  Add new file
+  config.json        Replace existing file (see settings note below)
+  app.js             Replace existing file
+  index.html         Replace existing file
+
+Upload the files themselves, NOT the enclosing update folder. They must sit
+beside your existing style.css and manifest.webmanifest in the repository root.
+Commit all five together: btc_astro.py requires the new position_alerts.py.
+UPLOAD.txt is only this guide; it does not need to be uploaded.
+
+SETTINGS NOTE
+config.json contains the current local settings. If you have since changed
+normal trading settings directly on GitHub, preserve those changes and add
+the new position_alerts section from this config instead of overwriting them.
+
+WHAT IS ENABLED
+Extra POSITION LONG/SHORT candidate alerts and separate tracking are enabled.
+Existing normal alerts and tools are retained.
+Monthly-level, daily-direction and big-move context are included.
+The optional big_move_filter and structure_filter remain OFF for review.
+The combined experimental profile shown in research is not enabled by this
+update. Do not expect its exact filtered entry selection with these defaults.
+
+AFTER UPLOADING
+The existing BTC Astro alerts workflow is configured to run after Python or
+config changes on main. Check its next run in the Actions tab. If necessary,
+choose BTC Astro alerts > Run workflow.
+The first position scan checks the latest completed 4h candle. It does NOT
+send old backtest alerts or enter the hypothetical historical October trade.
+A new notification appears only when a fresh position setup qualifies.
+
+KEEP YOUR EXISTING DATA AND CONNECTION
+Do not upload or replace state/btc_state.json; that would replace live history.
+Keep the existing .github workflow, GitHub secrets and ntfy topic unchanged.
+No research datasets or tools folder are needed for this update.
+
+Position ideas are experimental, use their own structural stops, and can
+overlap normal trades. Review combined exposure before making any real trade.

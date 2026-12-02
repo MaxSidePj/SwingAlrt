@@ -33,6 +33,7 @@ import re
 import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
+import position_alerts
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8"))
@@ -730,6 +731,46 @@ def dashboard(mk, data, T, sigs, flow, cfg):
             "block": cfg.get("event_block", {})}
 
 
+def opposite_push(st, side, sig, cur, px, T, cfg):
+    """Info push: a full-quality setup the other way while a trade is open. Not tracked as a trade."""
+    sent = st.setdefault("opposite_sent", {})
+    if T - sent.get(side, 0) < cfg.get("opposite_cooldown_hours", 12) * 3_600_000:
+        return
+    sent[side] = T
+    s = 1 if cur["side"] == "long" else -1
+    live_r = cur["realized"] + cur["remaining"] * s * (px - cur["entry"]) / cur["risk"]
+    e = sig["price"]
+    stop_txt = "break-even" if cur["stop"] == cur["entry"] else fmt(cur["stop"])
+    body = "\n".join([
+        f"Not taken: the bot stays in your {cur['side']} from {fmt(cur['entry'])} (now {live_r:+.2f}R, stop {stop_txt}).",
+        f"To switch: close the {cur['side']} first, then",
+        f"Entry: {fmt(e)}",
+        f"Stop: {fmt(sig['stop'])} ({pct(e, sig['stop'])})",
+        size_line(e, sig["stop"]),
+        f"TP1: {fmt(sig['tps'][0])} ({pct(e, sig['tps'][0])})  TP2: {fmt(sig['tps'][1])}  TP3: {fmt(sig['tps'][2])}",
+        "", "Why:"] + [f"- {w}" for w in sig["why"]] + [
+        "", "The bot won't follow this one (no TP/stop updates). Over 2 years, switching on these signals lost money."])
+    push(f"Your call: BTC {side.upper()} setup @ {fmt(e)} (score {sig['score']}, R:R {sig['rr']:.1f})", body,
+         ["thinking_face", "chart_with_downwards_trend" if side == "short" else "chart_with_upwards_trend"], 3)
+
+
+def position_cycle(st, data, T, cfg):
+    settings=cfg.get('position_alerts', {})
+    if not settings.get('enabled', False):
+        return
+    ps=st.setdefault('position', {})
+    model=position_alerts.Model(data, settings)
+    events=position_alerts.advance(model, ps, T, bootstrap=True)
+    pending=ps.setdefault('pending', [])
+    for event in events:
+        pending.append(position_alerts.message(event['event'], event['idea'], model.cfg))
+    while pending:
+        m=pending[0]
+        push(m['title'], m['body'], m['tags'], m['priority'])
+        pending.pop(0)
+    ps.pop('error', None)
+
+
 def cycle(st, cfg):
     data = fetch_all()
     mk = {"long": Market(data), "short": Market(data, mirror=True)}
@@ -748,6 +789,13 @@ def cycle(st, cfg):
         if tr["status"] == "closed":
             finish(st, tr, T)
 
+    # Independent state and delivery: a position-layer failure must not stop normal alerts.
+    try:
+        position_cycle(st, data, T, cfg)
+    except Exception as e:
+        st.setdefault('position', {})['error']=str(e)
+        print(f"position alerts failed: {e!r}")
+
     if T <= st.get("last_eval_t", 0):
         return
     st["last_eval_t"] = T
@@ -758,7 +806,10 @@ def cycle(st, cfg):
         cur = st.get("open")
         if sig.get("alert") and side in cfg.get("sides", ["long", "short"]) and sig["kind"] in cfg.get("kinds", ["fib", "sweep"]):
             if cur:
-                continue  # one trade at a time, no flipping (flipping lost money in the backtest)
+                # one trade at a time, no flipping (flipping lost money in the backtest); just let the user know
+                if cur["side"] != side and cfg.get("opposite_alerts", True):
+                    opposite_push(st, side, sig, cur, data["1h"][-1]["c"], T, cfg)
+                continue
             if T - st["last_closed"].get(side, 0) < cfg["cooldown_hours"] * 3_600_000:
                 continue
             title, body = entry_message(side, sig, flow)

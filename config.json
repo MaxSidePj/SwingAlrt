@@ -25,6 +25,8 @@
   "max_hold_days": 10,
   "cooldown_hours": 6,
   "watch_alerts": true,
+  "opposite_alerts": true,
+  "opposite_cooldown_hours": 12,
   "weekend_levels": false,
   "regime_filter": false,
   "regime_er": 0.3,
@@ -88,5 +90,30 @@
       "2026-12-10T13:30Z"
     ]
   },
-  "account_risk_pct": 1.0
+  "account_risk_pct": 1.0,
+  "position_alerts": {
+    "enabled": true,
+    "range_days": 60,
+    "edge_fraction": 0.25,
+    "stop_atr": 2.0,
+    "max_stop_pct": 12.0,
+    "min_objective_r": 2.0,
+    "cooldown_days": 21,
+    "max_hold_days": 120,
+    "account_risk_pct": 1.0,
+    "big_move_filter": {
+      "enabled": false,
+      "lookback_days": 60,
+      "extreme_days": 14,
+      "min_move_pct": 20.0,
+      "max_retrace_atr": 3.0
+    },
+    "structure_filter": {
+      "enabled": false,
+      "reference_months": 6,
+      "low_room_atr": 1.0,
+      "level_touch_atr": 0.5,
+      "slope_days": 5
+    }
+  }
 }

@@ -183,6 +183,26 @@ function eventsCard(d) {
     <p class="muted">No new entries from ${((d.block || {}).cpi || [2])[0]}h before CPI and ${((d.block || {}).fomc || [6])[0]}h before FOMC. After FOMC the bot looks for a reversal of the pre-FOMC move.</p></div>`;
 }
 
+function positionCard() {
+  const p = ST && ST.position;
+  if (!p) return "";
+  const tr = p.open, context = p.context || {};
+  if (p.error) return `<div class="card"><h3>🧭 Position ideas</h3><p class="down">Position checks unavailable: ${esc(p.error)}</p><p class="muted">Normal alerts run separately.</p></div>`;
+  if (!tr) return `<div class="card"><h3>🧭 Position ideas · weeks/months</h3><p>Context: <b>${esc(context.regime || "warming up")}</b>. Waiting for a major-area setup with 4h confirmation.</p><p class="muted">Experimental; separate from normal trades. ${context.confirmed_t ? "Last confirmation check: " + when(context.confirmed_t) : ""}</p></div>`;
+  const px = PX || (ST.dash && ST.dash.close), s = tr.side === "long" ? 1 : -1;
+  const r = px ? tr.realized + tr.remaining * s * (px - tr.entry) / tr.risk : null;
+  const move = tr.big_move;
+  const moveLine = move && Number.isFinite(move.move_pct) ? `<br>Prior ${tr.side === "long" ? "drop" : "rally"}: ${move.move_pct.toFixed(1)}% · entry ${move.retrace_atr.toFixed(1)} daily ATR from its recent extreme.` : "";
+  const structure = tr.monthly_structure;
+  const level = structure && (tr.side === "long" ? structure.previous_month : structure.major_resistance);
+  const structureLine = structure ? `<br>Faster daily direction: ${esc(structure.daily_direction || "unavailable")}.${level ? ` ${tr.side === "long" ? "Previous-month low" : "Prior major high"}: ${fmt(tr.side === "long" ? level.low : level.high)} (${esc(level.month)}).` : ""}` : "";
+  const structureCaution = structure && structure.allowed === false ? `<br><span class="muted">Structure caution: ${esc(structure.reason)}</span>` : "";
+  return `<div class="card"><div class="head"><h3>🧭 Position idea · weeks/months</h3><span class="pill ${tr.side}">${esc(tr.side.toUpperCase())}</span></div>
+    <div class="grid"><div><span>Reference entry</span>${fmt(tr.entry)}</div><div><span>Structural stop</span>${fmt(tr.stop)}</div><div><span>Model before costs</span>${r == null ? "–" : sgn(r) + "R"}</div></div>
+    <p>${esc(tr.kind)} · context at entry: ${esc(tr.regime)}.${moveLine}${structureLine}${structureCaution}<br>First review ${fmt(tr.review)} · larger range objective ${fmt(tr.objective)}.</p>
+    <p class="muted">Confirmed ${when(tr.signal_t)} · ${Math.round(tr.remaining * 100)}% model exposure remains. Experimental, tracked separately from your normal trade; check combined exposure.</p></div>`;
+}
+
 function renderNow() {
   const el = $("#now");
   if (!ST || !ST.dash) {
@@ -198,6 +218,7 @@ function renderNow() {
         `Waiting for a setup with score <b>${d.min_score}+</b> and R:R <b>${d.min_rr}+</b>. You get a push the moment one appears.`}</p>
       <p class="muted">Last 1h candle judged: ${when(d.eval_t + 1)}</p></div>`);
   }
+  parts.push(positionCard());
   for (const side of ["long", "short"]) if (d.sides && d.sides[side]) parts.push(setupCard(side, d.sides[side], d));
   parts.push(levelsCard(d), flowCard(d), eventsCard(d));
   el.innerHTML = parts.join("");
@@ -206,7 +227,7 @@ function renderNow() {
 // ---------------------------------------------------------------- Alerts + Trades
 function icon(tags) {
   const m = { chart_with_upwards_trend: "📈", chart_with_downwards_trend: "📉", white_check_mark: "✅", x: "❌", eyes: "👀",
-    calendar: "📅", warning: "⚠️", satellite: "📡", bell: "🔔" };
+    calendar: "📅", thinking_face: "🤔", warning: "⚠️", satellite: "📡", bell: "🔔", compass: "🧭" };
   return (tags || []).map((t) => m[t] || "").join("") || "🔔";
 }
 function renderAlerts() {
