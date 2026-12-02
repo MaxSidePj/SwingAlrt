@@ -1,42 +1,46 @@
 {
- "open": {
-  "side": "long",
-  "entry": 59707.26,
-  "stop": 59133.163488027676,
-  "orig_stop": 59133.163488027676,
-  "tps": [
-   60751.05,
-   61429.54953591698,
-   62577.74255986163
-  ],
-  "risk": 574.096511972326,
-  "opened_t": 1796223600000,
-  "last_t": 1796241600000,
-  "hit": [],
-  "remaining": 1.0,
-  "realized": 0.0,
-  "status": "open",
-  "kind": "sweep",
-  "score": 6,
-  "why": [
-   "swept prev day low 59,267 and reclaimed it",
-   "OHLC: below the weekly open 60,013",
-   "2 magnets: monthly open, prev day low"
-  ]
- },
- "last_eval_t": 1796245199999,
+ "open": null,
+ "last_eval_t": 1796248799999,
  "watch_sent": [
   "long:1795608000000:1795766400000"
  ],
- "history": [],
+ "history": [
+  {
+   "side": "long",
+   "entry": 59707.26,
+   "stop": 59133.163488027676,
+   "orig_stop": 59133.163488027676,
+   "tps": [
+    60751.05,
+    61429.54953591698,
+    62577.74255986163
+   ],
+   "risk": 574.096511972326,
+   "opened_t": 1796223600000,
+   "last_t": 1796245200000,
+   "hit": [],
+   "remaining": 0.0,
+   "realized": -1.0,
+   "status": "closed",
+   "kind": "sweep",
+   "score": 6,
+   "why": [
+    "swept prev day low 59,267 and reclaimed it",
+    "OHLC: below the weekly open 60,013",
+    "2 magnets: monthly open, prev day low"
+   ]
+  }
+ ],
  "fails": 0,
- "last_closed": {},
+ "last_closed": {
+  "long": 1796248799999
+ },
  "events_sent": [],
  "welcomed": true,
- "heartbeat": 1796248757659,
+ "heartbeat": 1796250499382,
  "dash": {
-  "eval_t": 1796245199999,
-  "close": 59657.89,
+  "eval_t": 1796248799999,
+  "close": 59171.35,
   "sides": {
    "long": {
     "kind": null,
@@ -84,8 +88,8 @@
    "weekend high": 61000.0
   },
   "flow": {
-   "premium": -0.13779049907930982,
-   "funding": 0.0037858400000000004,
+   "premium": -0.13961145867632582,
+   "funding": 0.007375120000000001,
    "fng": 12
   },
   "events": [
@@ -121,6 +125,15 @@
     "chart_with_upwards_trend"
    ],
    "prio": 5
+  },
+  {
+   "t": 1796248878350,
+   "title": "BTC long from 59,707: update",
+   "body": "stopped out at 59,133 (-1.00R total)",
+   "tags": [
+    "x"
+   ],
+   "prio": 4
   }
  ],
  "position": {
