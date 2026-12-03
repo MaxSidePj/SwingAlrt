@@ -1,6 +1,6 @@
 {
  "open": null,
- "last_eval_t": 1796259599999,
+ "last_eval_t": 1796263199999,
  "watch_sent": [
   "long:1795608000000:1795766400000"
  ],
@@ -37,33 +37,25 @@
  },
  "events_sent": [],
  "welcomed": true,
- "heartbeat": 1796262575194,
+ "heartbeat": 1796264293570,
  "dash": {
-  "eval_t": 1796259599999,
-  "close": 59261.05,
+  "eval_t": 1796263199999,
+  "close": 59526.1,
   "sides": {
    "long": {
-    "kind": "fib",
-    "score": 6,
-    "rr": 2.043858591678209,
-    "stop": 57799.177827352934,
-    "tps": [
-     60751.05,
-     62248.91,
-     63742.840000000004
-    ],
-    "alert": true,
+    "kind": null,
+    "score": null,
+    "rr": null,
+    "stop": null,
+    "tps": null,
+    "alert": null,
     "leg": {
      "L": 57300.38,
      "H": 62248.91,
      "tL": 1795608000000,
      "tH": 1795766400000
     },
-    "why": [
-     "8.6% leg, deep retrace to the 0.670 fib",
-     "1h rejection candle off the zone",
-     "OHLC: below the weekly open 60,013"
-    ],
+    "why": [],
     "watch": [
      58359.36542,
      59190.71846
@@ -96,8 +88,8 @@
    "weekend high": 61000.0
   },
   "flow": {
-   "premium": -0.1263583522870837,
-   "funding": -0.0025599999999999998,
+   "premium": -0.13881744271492286,
+   "funding": 0.01,
    "fng": 13
   },
   "events": [
