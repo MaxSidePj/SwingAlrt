@@ -1,6 +1,6 @@
 {
  "open": null,
- "last_eval_t": 1796482799999,
+ "last_eval_t": 1796486399999,
  "watch_sent": [
   "long:1795608000000:1795766400000"
  ],
@@ -37,24 +37,20 @@
  },
  "events_sent": [],
  "welcomed": true,
- "heartbeat": 1796486092937,
+ "heartbeat": 1796487836541,
  "dash": {
-  "eval_t": 1796482799999,
-  "close": 42951.21,
+  "eval_t": 1796486399999,
+  "close": 42266.05,
   "sides": {
    "long": {
     "kind": null,
-    "score": 4,
+    "score": null,
     "rr": null,
     "stop": null,
     "tps": null,
-    "alert": false,
+    "alert": null,
     "leg": null,
-    "why": [
-     "swept prev day low 42,000 and reclaimed it",
-     "OHLC: below the weekly open 60,013",
-     "stop too wide, skipped"
-    ]
+    "why": []
    },
    "short": {
     "kind": null,
@@ -78,7 +74,7 @@
    "weekend high": 61000.0
   },
   "flow": {
-   "premium": -0.2169881210644812,
+   "premium": -0.16945435083865382,
    "funding": 0.01,
    "fng": 9
   },
@@ -130,14 +126,14 @@
   "context": {
    "ready": true,
    "regime": "bearish",
-   "confirmed_t": 1796472000000,
+   "confirmed_t": 1796486400000,
    "range_low": 50855.0,
    "range_high": 86999.11,
    "ema50": 67476.79605087586,
    "ema200": 73248.7036572846,
    "rejected": []
   },
-  "last_bar_t": 1796471999999,
+  "last_bar_t": 1796486399999,
   "pending": []
  }
 }
