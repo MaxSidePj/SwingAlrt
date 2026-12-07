@@ -11,7 +11,7 @@
   ],
   "risk": 474.07560930682666,
   "opened_t": 1796612400000,
-  "last_t": 1796612400000,
+  "last_t": 1796616000000,
   "hit": [],
   "remaining": 1.0,
   "realized": 0.0,
@@ -25,7 +25,7 @@
    "daily trend agrees (50 EMA)"
   ]
  },
- "last_eval_t": 1796615999999,
+ "last_eval_t": 1796619599999,
  "watch_sent": [
   "long:1795608000000:1795766400000"
  ],
@@ -62,10 +62,10 @@
  },
  "events_sent": [],
  "welcomed": true,
- "heartbeat": 1796619300861,
+ "heartbeat": 1796621016020,
  "dash": {
-  "eval_t": 1796615999999,
-  "close": 47201.6,
+  "eval_t": 1796619599999,
+  "close": 47517.21,
   "sides": {
    "long": {
     "kind": null,
@@ -78,28 +78,19 @@
     "why": []
    },
    "short": {
-    "kind": "sweep",
-    "score": 6,
-    "rr": 13.433996339343599,
-    "stop": 47675.675609306825,
-    "tps": [
-     45552.11,
-     40832.87,
-     37648.505000000005
-    ],
-    "alert": true,
+    "kind": null,
+    "score": null,
+    "rr": null,
+    "stop": null,
+    "tps": null,
+    "alert": null,
     "leg": {
      "L": 40832.87,
      "H": 61500.0,
      "tL": 1796112000000,
      "tH": 1796475600000
     },
-    "why": [
-     "swept prev day high 47,314 and lost it",
-     "OHLC: above the weekly open 46,428",
-     "1 magnet: prev day high",
-     "daily trend agrees (50 EMA)"
-    ]
+    "why": []
    }
   },
   "levels": {
@@ -113,8 +104,8 @@
    "weekend high": 47314.31
   },
   "flow": {
-   "premium": -0.039654717830505705,
-   "funding": 0.01,
+   "premium": -0.05485669136867952,
+   "funding": -0.01039912,
    "fng": 6
   },
   "events": [
