@@ -1,31 +1,6 @@
 {
- "open": {
-  "side": "short",
-  "entry": 47201.6,
-  "stop": 47675.675609306825,
-  "orig_stop": 47675.675609306825,
-  "tps": [
-   45552.11,
-   40832.87,
-   37648.505000000005
-  ],
-  "risk": 474.07560930682666,
-  "opened_t": 1796612400000,
-  "last_t": 1796616000000,
-  "hit": [],
-  "remaining": 1.0,
-  "realized": 0.0,
-  "status": "open",
-  "kind": "sweep",
-  "score": 6,
-  "why": [
-   "swept prev day high 47,314 and lost it",
-   "OHLC: above the weekly open 46,428",
-   "1 magnet: prev day high",
-   "daily trend agrees (50 EMA)"
-  ]
- },
- "last_eval_t": 1796619599999,
+ "open": null,
+ "last_eval_t": 1796623199999,
  "watch_sent": [
   "long:1795608000000:1795766400000"
  ],
@@ -54,18 +29,45 @@
     "OHLC: below the weekly open 60,013",
     "2 magnets: monthly open, prev day low"
    ]
+  },
+  {
+   "side": "short",
+   "entry": 47201.6,
+   "stop": 47675.675609306825,
+   "orig_stop": 47675.675609306825,
+   "tps": [
+    45552.11,
+    40832.87,
+    37648.505000000005
+   ],
+   "risk": 474.07560930682666,
+   "opened_t": 1796612400000,
+   "last_t": 1796619600000,
+   "hit": [],
+   "remaining": 0.0,
+   "realized": -1.0,
+   "status": "closed",
+   "kind": "sweep",
+   "score": 6,
+   "why": [
+    "swept prev day high 47,314 and lost it",
+    "OHLC: above the weekly open 46,428",
+    "1 magnet: prev day high",
+    "daily trend agrees (50 EMA)"
+   ]
   }
  ],
  "fails": 0,
  "last_closed": {
-  "long": 1796248799999
+  "long": 1796248799999,
+  "short": 1796623199999
  },
  "events_sent": [],
  "welcomed": true,
- "heartbeat": 1796622764312,
+ "heartbeat": 1796624512538,
  "dash": {
-  "eval_t": 1796619599999,
-  "close": 47517.21,
+  "eval_t": 1796623199999,
+  "close": 47833.78,
   "sides": {
    "long": {
     "kind": null,
@@ -104,8 +106,8 @@
    "weekend high": 47314.31
   },
   "flow": {
-   "premium": -0.05485669136867952,
-   "funding": -0.01039912,
+   "premium": -0.07103007615769498,
+   "funding": 0.01,
    "fng": 6
   },
   "events": [
@@ -159,6 +161,15 @@
     "chart_with_downwards_trend"
    ],
    "prio": 5
+  },
+  {
+   "t": 1796623264037,
+   "title": "BTC short from 47,202: update",
+   "body": "stopped out at 47,676 (-1.00R total)",
+   "tags": [
+    "x"
+   ],
+   "prio": 4
   }
  ],
  "position": {
