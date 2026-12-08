@@ -1,6 +1,6 @@
 {
  "open": null,
- "last_eval_t": 1796767199999,
+ "last_eval_t": 1796770799999,
  "watch_sent": [
   "long:1795608000000:1795766400000"
  ],
@@ -62,12 +62,14 @@
   "long": 1796248799999,
   "short": 1796623199999
  },
- "events_sent": [],
+ "events_sent": [
+  "fomc:1796842800000"
+ ],
  "welcomed": true,
- "heartbeat": 1796770190804,
+ "heartbeat": 1796771927997,
  "dash": {
-  "eval_t": 1796767199999,
-  "close": 47447.59,
+  "eval_t": 1796770799999,
+  "close": 47564.25,
   "sides": {
    "long": {
     "kind": null,
@@ -111,7 +113,7 @@
    "weekend high": 47314.31
   },
   "flow": {
-   "premium": -0.08589254917959979,
+   "premium": -0.07632162171143166,
    "funding": 0.01,
    "fng": 7
   },
@@ -175,6 +177,15 @@
     "x"
    ],
    "prio": 4
+  },
+  {
+   "t": 1796770877048,
+   "title": "FOMC tomorrow Wed 09 Dec 19:00 UTC",
+   "body": "Expect a fake move first; the bot looks for the FOMC reversal afterwards.",
+   "tags": [
+    "calendar"
+   ],
+   "prio": 3
   }
  ],
  "position": {
