@@ -1,6 +1,6 @@
 {
  "open": null,
- "last_eval_t": 1796759999999,
+ "last_eval_t": 1796763599999,
  "watch_sent": [
   "long:1795608000000:1795766400000"
  ],
@@ -64,10 +64,10 @@
  },
  "events_sent": [],
  "welcomed": true,
- "heartbeat": 1796763226845,
+ "heartbeat": 1796764971890,
  "dash": {
-  "eval_t": 1796759999999,
-  "close": 47684.17,
+  "eval_t": 1796763599999,
+  "close": 47505.28,
   "sides": {
    "long": {
     "kind": null,
@@ -111,8 +111,8 @@
    "weekend high": 47314.31
   },
   "flow": {
-   "premium": -0.06778056289105747,
-   "funding": -0.0010664,
+   "premium": -0.0937031405209673,
+   "funding": 0.00109616,
    "fng": 7
   },
   "events": [
