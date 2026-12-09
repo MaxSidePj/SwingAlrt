@@ -63,10 +63,11 @@
   "short": 1796623199999
  },
  "events_sent": [
-  "fomc:1796842800000"
+  "fomc:1796842800000",
+  "cpi:1796909400000"
  ],
  "welcomed": true,
- "heartbeat": 1796836000309,
+ "heartbeat": 1796837740533,
  "dash": {
   "eval_t": 1796835599999,
   "close": 50686.7,
@@ -177,6 +178,15 @@
    "t": 1796770877048,
    "title": "FOMC tomorrow Wed 09 Dec 19:00 UTC",
    "body": "Expect a fake move first; the bot looks for the FOMC reversal afterwards.",
+   "tags": [
+    "calendar"
+   ],
+   "prio": 3
+  },
+  {
+   "t": 1796837449064,
+   "title": "CPI tomorrow Thu 10 Dec 13:30 UTC",
+   "body": "BTC is CPI sensitive: expect a fast wick both ways at the release.",
    "tags": [
     "calendar"
    ],
