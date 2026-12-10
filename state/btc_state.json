@@ -1,6 +1,6 @@
 {
  "open": null,
- "last_eval_t": 1796885999999,
+ "last_eval_t": 1796889599999,
  "watch_sent": [
   "long:1795608000000:1795766400000"
  ],
@@ -67,10 +67,10 @@
   "cpi:1796909400000"
  ],
  "welcomed": true,
- "heartbeat": 1796887971036,
+ "heartbeat": 1796889693512,
  "dash": {
-  "eval_t": 1796885999999,
-  "close": 48840.14,
+  "eval_t": 1796889599999,
+  "close": 48477.46,
   "sides": {
    "long": {
     "kind": null,
@@ -114,8 +114,8 @@
    "weekend high": 47314.31
   },
   "flow": {
-   "premium": -0.06221932948534166,
-   "funding": 0.01,
+   "premium": -0.06101351792054883,
+   "funding": -0.01167968,
    "fng": 5
   },
   "events": [
@@ -198,14 +198,14 @@
   "context": {
    "ready": true,
    "regime": "bearish",
-   "confirmed_t": 1796875200000,
+   "confirmed_t": 1796889600000,
    "range_low": 40832.87,
    "range_high": 84898.0,
    "ema50": 63776.115850415496,
    "ema200": 71808.45241773846,
    "rejected": []
   },
-  "last_bar_t": 1796875199999,
+  "last_bar_t": 1796889599999,
   "pending": []
  }
 }
