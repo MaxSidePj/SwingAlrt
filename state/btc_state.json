@@ -11,7 +11,7 @@
   ],
   "risk": 332.41735698910634,
   "opened_t": 1797040800000,
-  "last_t": 1797040800000,
+  "last_t": 1797044400000,
   "hit": [],
   "remaining": 1.0,
   "realized": 0.0,
@@ -26,7 +26,7 @@
    "daily trend agrees (50 EMA)"
   ]
  },
- "last_eval_t": 1797044399999,
+ "last_eval_t": 1797047999999,
  "watch_sent": [
   "long:1795608000000:1795766400000",
   "long:1796472000000:1796835600000"
@@ -94,10 +94,10 @@
   "cpi:1796909400000"
  ],
  "welcomed": true,
- "heartbeat": 1797047221701,
+ "heartbeat": 1797048937663,
  "dash": {
-  "eval_t": 1797044399999,
-  "close": 47406.06,
+  "eval_t": 1797047999999,
+  "close": 47467.89,
   "sides": {
    "long": {
     "kind": null,
@@ -115,29 +115,19 @@
     "why": []
    },
    "short": {
-    "kind": "sweep",
-    "score": 8,
-    "rr": 19.773907293942553,
-    "stop": 47738.477356989104,
-    "tps": [
-     46407.29,
-     40832.87,
-     37546.27500000001
-    ],
-    "alert": true,
+    "kind": null,
+    "score": null,
+    "rr": null,
+    "stop": null,
+    "tps": null,
+    "alert": null,
     "leg": {
      "L": 45649.23,
      "H": 51100.24,
      "tL": 1796832000000,
      "tH": 1797001200000
     },
-    "why": [
-     "swept prev day high 47,441 and lost it",
-     "FOMC reversal: moved 3.9% the other way into FOMC",
-     "OHLC: above the weekly open 46,428",
-     "1 magnet: prev day high",
-     "daily trend agrees (50 EMA)"
-    ]
+    "why": []
    }
   },
   "levels": {
@@ -151,7 +141,7 @@
    "weekend high": 47314.31
   },
   "flow": {
-   "premium": -0.056361046501436314,
+   "premium": -0.05854183023374995,
    "funding": 0.01,
    "fng": 7
   },
@@ -248,14 +238,14 @@
   "context": {
    "ready": true,
    "regime": "bearish",
-   "confirmed_t": 1797033600000,
+   "confirmed_t": 1797048000000,
    "range_low": 40832.87,
    "range_high": 84898.0,
    "ema50": 62481.681156104016,
    "ema200": 71333.57302269005,
    "rejected": []
   },
-  "last_bar_t": 1797033599999,
+  "last_bar_t": 1797047999999,
   "pending": []
  }
 }
